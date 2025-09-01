@@ -217,6 +217,7 @@ h1 {
 .services-Sec .services .service-icon {
     width: 5rem;
     height: 5rem;
+    margin-top: 6rem;
     fill: var(--color-primary);
 
 }
