@@ -1,0 +1,693 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --color-primary: #c69963;
+    --color-primary-dark: #b28451;
+    --color-secondary: rgb(16, 29, 44);
+    --color-grey-light-1: #f9f7f6;
+    --color-grey-light-2: #aaa;
+    --color-grey-dark-1: #54483a;
+    --color-grey-dark-2: #6d5d4b;
+}
+
+
+
+.container {
+    display: grid;
+    grid-template-columns: 8rem 1fr repeat(6, minmax(min-content, 18.3rem)) 1fr;
+    grid-template-rows: repeat(2, min-content) 40vw repeat(3, min-content);
+    grid-template-areas: "navbar header header header header header realtors realtors realtors"
+        "navbar . services services services services services services ."
+        "navbar goals goals goals goals goals-content goals-content goals-content goals-content"
+        "navbar . homes homes homes homes homes homes ."
+        "navbar gallery gallery gallery gallery gallery gallery gallery gallery"
+        "navbar footer footer footer footer footer footer footer footer";
+}
+
+.nav-bar {
+    grid-area: navbar;
+    background-color: var(--color-primary);
+    display: grid;
+    justify-items: center;
+}
+
+.nav-bar .icon {
+    position: relative;
+    margin-top: 4rem;
+    width: 5rem;
+    height: 0.1rem;
+    border-radius: 1rem;
+    background-color: var(--color-grey-light-1);
+}
+
+.nav-bar .icon::before,
+.nav-bar .icon::after {
+    content: "";
+    width: 5rem;
+    height: 0.1rem;
+    border-radius: 1rem;
+    background-color: var(--color-grey-light-1);
+    position: absolute;
+    top: -1.2rem;
+}
+
+.nav-bar .icon::after {
+    top: 1.2rem;
+}
+
+.main {
+    grid-area: header;
+    background: linear-gradient(rgba(16, 29, 44, 0.8), rgba(16, 29, 44, 0.9)),
+        url('./img/back.jpg');
+    width: 100%;
+    height: 60vh;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: grid;
+    grid-template-rows: auto;
+    padding: 2.8rem 5rem;
+    justify-items: start;
+}
+
+.main .logo {
+    justify-self: center;
+    width: 20rem;
+    margin-top: 20px;
+    margin-left: -5rem;
+}
+
+h3 {
+    color: var(--color-primary-dark);
+    margin-top: 70px;
+    font-size: 16px;
+}
+
+h1 {
+    color: var(--color-grey-light-1);
+    margin-bottom: 25rem;
+    font-size: 34px;
+}
+
+.main-btn {
+    padding: 10px 10px;
+    background-color: var(--color-primary);
+    color: var(--color-grey-light-1);
+    position: absolute;
+    margin-top: 21rem;
+    border-radius: 8px;
+    border-color: var(--color-primary);
+}
+
+.main-btn:hover {
+    background-color: transparent;
+    border: 1px solid var(--color-grey-light-1);
+}
+
+
+.main .seen-on {
+    color: var(--color-grey-light-1);
+    font-weight: 700;
+    justify-self: center;
+    text-align: center;
+    position: absolute;
+    font-size: 1.2rem;
+    margin-top: 31rem;
+}
+
+.main .seen-on::before,
+.main .seen-on::after {
+    content: '';
+    width: 28rem;
+    height: 0.1rem;
+    background-color: var(--color-grey-light-1);
+    position: absolute;
+    left: -30.2rem;
+    top: 50%;
+}
+
+.main .seen-on::after {
+    left: 6.2rem;
+}
+
+
+.main .brands-name {
+    display: grid;
+    position: absolute;
+    align-items: center;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+}
+
+.main .brands-name img {
+    max-width: 200px;
+    margin-top: 35rem;
+}
+
+.realtor {
+    grid-area: realtors;
+    background-color: var(--color-secondary);
+    display: grid;
+    justify-content: center;
+    align-content: center;
+}
+
+.realtor h3 {
+    justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.realtor .realtor-list {
+    justify-content: center;
+    display: grid;
+    grid-gap: 5rem;
+    margin-bottom: 8rem;
+}
+
+.realtor .realtor-list .realtors {
+    display: grid;
+    align-items: center;
+    grid-gap: 1rem;
+    grid-template-columns: 6rem 10rem;
+}
+
+.realtors img {
+    width: 100%;
+    height: 100%;
+}
+
+.realtor .realtor-list .realtors img {
+    border-radius: 50%;
+}
+
+.realtor .realtor-list .realtors h4 {
+    color: var(--color-grey-light-1);
+    font-size: 1.6rem;
+}
+
+.realtor .realtor-list .realtors p {
+    color: var(--color-grey-light-1);
+    font-size: 1.1rem;
+}
+
+.services-Sec {
+    grid-area: services;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-gap: 6rem;
+    margin: 14rem 2rem;
+}
+
+.services-Sec .services {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    grid-gap: 1rem;
+}
+
+.services-Sec .services .service-icon {
+    width: 5rem;
+    height: 5rem;
+    fill: var(--color-primary);
+
+}
+
+.services-Sec .services h3 {
+    color: var(--color-primary);
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.services-Sec .services p {
+    font-size: 1.4rem;
+    color: var(--color-grey-light-2);
+}
+
+.goals {
+    grid-area: goals;
+    background: url('./img/back.jpg'),
+        linear-gradient(rgba(198, 153, 99, 0.8), rgba(198, 153, 99, 0.9)) no-repeat center center/cover;
+    padding: 4rem;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    position: relative;
+}
+
+.goals .img-1 {
+    width: 80%;
+    height: auto;
+}
+
+.goals .img-2 {
+    width: 60%;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+}
+
+.goals-content {
+    grid-area: goals-content;
+    background-color: var(--color-grey-light-1);
+    padding: 10rem;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+}
+
+.goals-content {
+    flex: 1;
+}
+
+.goals-content .head {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.goals-content h1 {
+    font-size: 3rem;
+    color: var(--color-grey-dark-1);
+    margin-bottom: 15px;
+
+
+}
+
+.goals-content p {
+    font-size: 1.5rem;
+    color: var(--color-grey-light-2);
+}
+
+.goal-btn {
+    border: none;
+    border-radius: 0.6rem;
+    font-size: 1.2rem;
+    padding: 1.4rem 2.9rem;
+    background-color: var(--color-primary);
+    color: var(--color-grey-light-1);
+    margin-top: 2rem;
+}
+
+.properties {
+    grid-area: homes;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 50px 80px;
+}
+
+.property-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-8px);
+}
+
+.property-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.property-card .info {
+    padding: 20px;
+    text-align: center;
+}
+
+.property-card h3 {
+    background: #4d392d;
+    color: var(--color-grey-light-1);
+    padding: 8px 15px;
+    display: inline-block;
+    margin-top: -40px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    position: relative;
+    z-index: 1;
+}
+
+
+
+.property-card button {
+    background: var(--color-primary);
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-grey-light-1);
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 3px;
+}
+
+.property-card button:hover {
+    background: #000;
+}
+
+.property-card .heading-h3 .details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    grid-gap: 2rem;
+    font-size: 1.4rem;
+    color: var(--color-grey-light-2);
+    margin: 2rem 0;
+}
+
+.heading-h3 h3 {
+    grid-row: 1 / 2;
+    grid-column: 1 / -1;
+    justify-self: center;
+    align-self: end;
+    width: 80%;
+    font-size: 16px;
+    text-align: center;
+    padding: 10px 10px;
+    margin-left: 30px;
+}
+
+.heading-h3 h3:hover {
+    background-color: #000;
+}
+
+.gallery img {
+    width: 100%;
+    height: 100%;
+}
+
+.gallery {
+    grid-area: gallery;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-gap: 1rem;
+}
+
+.gallery img:first-child {
+    grid-column: 1/ span 2;
+    grid-row: 1/ span 2
+}
+
+.gallery img:nth-child(2) {
+    grid-column: 3/ span 3;
+    grid-row: 1/ span 3
+}
+
+.gallery img:nth-child(3) {
+    grid-column: 6/ span 1;
+    grid-row: 1/ span 2
+}
+
+.gallery img:nth-child(4) {
+    grid-column: 7/ span 2;
+    grid-row: 1/ span 2
+}
+
+.gallery img:nth-child(5) {
+    grid-column: 1/ span 2;
+    grid-row: 3/ span 3;
+}
+
+.gallery img:nth-child(6) {
+    grid-column: 3/ span 2;
+    grid-row: 4/ span 2
+}
+
+.gallery img:nth-child(7) {
+    grid-column: 5/ span 1;
+    grid-row: 4/ span 1;
+}
+
+.gallery img:nth-child(8) {
+    grid-column: 6/ span 2;
+    grid-row: 3/ span 2;
+}
+
+.gallery img:nth-child(9) {
+    grid-column: 8/ span 1;
+    grid-row: 3/ span 3;
+}
+
+.gallery img:nth-child(10) {
+    grid-column: 1/ span 1;
+    grid-row: 6/ span 2;
+}
+
+.gallery img:nth-child(11) {
+    grid-column: 2/ span 2;
+    grid-row: 6/ span 2;
+}
+
+.gallery img:nth-child(12) {
+    grid-column: 4/ span 1;
+    grid-row: 6/ span 2;
+}
+
+.gallery img:nth-child(13) {
+    grid-column: 5/ span 3;
+    grid-row: 5/ span 3;
+}
+
+.gallery img:last-child {
+    grid-column: 8/ span 1;
+    grid-row: 6/ span 2;
+}
+
+.footer {
+    grid-area: footer;
+    background-color: var(--color-secondary);
+    padding: 4rem 2rem;
+}
+
+.footer .footer-links {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    grid-gap: 2rem;
+    justify-items: center;
+    justify-content: center;
+}
+
+.footer .footer-links li a {
+    display: block;
+    color: var(--color-grey-light-1);
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    padding: 1.2rem;
+    transition: 0.2s all ease-in;
+}
+
+.footer .footer-links li a:hover {
+    background-color: rgba(138, 187, 244, 0.5);
+    transform: translateY(-0.4rem);
+}
+
+.footer P {
+    color: var(--color-grey-light-1);
+    font-size: 1.2rem;
+    text-align: center;
+    width: 100%;
+    max-width: 75%;
+    margin: 0 auto;
+    margin-top: 4rem;
+}
+
+
+
+/* RESPONSIVE WEBSITE */
+
+@media only screen and (max-width: 1600px) {}
+
+@media only screen and (max-width: 1200px) {
+
+    .main .brands-name img {
+        max-width: 120px;
+        margin-top: 35rem;
+        margin-left: 2.1rem;
+    }
+
+}
+
+@media only screen and (max-width: 900px) {
+    .container {
+        grid-template-rows: repeat(3, min-content) 40vw repeat(3, min-content);
+        grid-template-areas:
+            "navbar header header header header header header header header"
+            "navbar realtors realtors realtors realtors realtors realtors realtors realtors"
+            "navbar . services services services services services services ."
+            "navbar goals goals goals goals goals-content goals-content goals-content goals-content"
+            "navbar . homes homes homes homes homes homes ."
+            "navbar gallery gallery gallery gallery gallery gallery gallery gallery"
+            "navbar footer footer footer footer footer footer footer footer";
+    }
+
+    .main .seen-on {
+        margin-top: 28rem;
+
+    }
+
+    .main .brands-name img {
+        margin-top: 31rem;
+    }
+
+    .realtors {
+        padding: 4rem 2rem;
+    }
+
+    .realtor h3 {
+        color: var(--color-grey-light-1);
+        margin-bottom: -1rem;
+    }
+
+    .realtor .realtor-list {
+        display: grid;
+        grid-gap: 1.1rem;
+        margin-bottom: 5rem;
+    }
+
+    .services-Sec .services .service-icon {
+        width: 4rem;
+        height: 4rem;
+        margin-top: 6rem;
+        margin-left: 1rem;
+    }
+
+    .services-Sec .services h3 {
+        color: var(--color-primary);
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    .services-Sec .services p {
+        margin-right: 80px;
+        font-size: 1rem;
+        color: #000;
+    }
+
+    .properties {
+        margin-top: 6rem;
+        margin-left: -4rem;
+    }
+
+    .footer {
+        padding: 8rem;
+    }
+
+}
+
+@media only screen and (max-width: 768px) {
+    .main .logo {
+        justify-self: center;
+        width: 20rem;
+        margin-top: 20px;
+        margin-left: -5rem;
+    }
+
+    h3 {
+        color: var(--color-primary-dark);
+        margin-top: 70px;
+        font-size: 16px;
+    }
+
+    h1 {
+        color: var(--color-grey-light-1);
+        margin-bottom: 25rem;
+        font-size: 34px;
+    }
+
+    .main-btn {
+        padding: 10px 10px;
+        background-color: var(--color-primary);
+        color: var(--color-grey-light-1);
+        position: absolute;
+        margin-top: 21rem;
+        border-radius: 8px;
+        border-color: var(--color-primary);
+    }
+
+    .main-btn:hover {
+        background-color: transparent;
+        border: 1px solid var(--color-grey-light-1);
+    }
+
+
+    .main .seen-on {
+        color: var(--color-grey-light-1);
+        font-weight: 700;
+        justify-self: center;
+        text-align: center;
+        position: absolute;
+        font-size: 1.2rem;
+        margin-top: 31rem;
+        margin-left: -35rem;
+    }
+
+    .main .seen-on::before,
+    .main .seen-on::after {
+        content: '';
+        width: 20rem;
+        height: 0.1rem;
+        background-color: var(--color-grey-light-1);
+        position: absolute;
+        left: -22.2rem;
+        top: 50%;
+    }
+
+    .main .seen-on::after {
+        left: 6.3rem;
+    }
+
+
+    .main .brands-name img {
+        max-width: 100px;
+        margin-top: 35rem;
+        margin-left: 2.1rem;
+    }
+
+
+}
+
+@media only screen and (max-width: 500px) {
+    .container {
+        grid-template-columns: 1fr repeat(6, minmax(min-content, 18.3rem)) 1fr;
+        grid-template-rows: repeat(4, min-content) 40vw repeat(4, min-content);
+        grid-template-areas:
+            "navbar navbar navbar navbar navbar navbar navbar navbar"
+            "header header header header header header header header"
+            "realtors realtors realtors realtors realtors realtors realtors realtors"
+            ". services services services services services services ."
+            "goals goals goals goals goals goals goals goals"
+            "goals-content goals-content goals-content goals-content goals-content goals-content goals-content goals-content"
+            ". homes homes homes homes homes homes ."
+            "gallery gallery gallery gallery gallery gallery gallery gallery"
+            "footer footer footer footer footer footer footer footer";
+    }
+
+    .navbar {
+        justify-items: end;
+        height: 5rem;
+    }
+
+    .navbar .nav-icon {
+        margin-top: 2.2rem;
+        margin-right: 2rem;
+    }
+}
+
+@media only screen and (max-width: 300px) {}
